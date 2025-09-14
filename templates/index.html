@@ -1,42 +1,26 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Car Damage Detector</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 40px;
-    }
-    .container {
-      max-width: 500px;
-      margin: auto;
-      border: 1px solid #ccc;
-      padding: 20px;
-      border-radius: 10px;
-    }
-    input[type="file"] {
-      margin: 15px 0;
-    }
-    img {
-      max-width: 100%;
-      height: auto;
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>Car Damage Detection</h1>
-    <form action="/predict" method="post" enctype="multipart/form-data">
-      <input type="file" name="image" accept="image/*" required><br>
-      <input type="submit" value="Upload and Predict">
-    </form>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Анализ состояния автомобиля</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Анализ состояния автомобиля</h1>
+      <form action="/" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" accept="image/*" required /><br />
+        <input type="submit" value="Загрузить и проанализировать" />
+      </form>
 
-    {% if prediction %}
-      <h3>Prediction: {{ prediction }}</h3>
-      <img src="{{ image_url }}" alt="Uploaded Image">
-    {% endif %}
-  </div>
-</body>
+      {% if damage_prediction and cleanliness_prediction %}
+      <div class="results">
+        <h3>Результаты анализа:</h3>
+        <p>Состояние: {{ damage_prediction }}</p>
+        <p>Чистота: {{ cleanliness_prediction }}</p>
+        <img src="{{ image_path }}" alt="Загруженное изображение" />
+      </div>
+      {% endif %}
+    </div>
+  </body>
 </html>
